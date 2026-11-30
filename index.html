@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a2420">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.webp">
+<link rel="apple-touch-icon" href="apple-touch-icon.webp">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Xadrez">
-<title>Xadrez</title>
+<title>Xadrez | Clube</title>
 <style>
 :root{--bg:#f3efe7;--fg:#2a2420;--panel:#e4ddd0;--lt:#ecd9b5;--dk:#a9784f;--sel:#e8c53a;--lm:rgba(222,190,60,.55);--chk:#d9534f;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -40,18 +40,21 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--sel)}
 #ln select{width:100%;margin-bottom:6px}#tx{white-space:pre-line;min-height:5.5em;margin:10px 0 6px}#dt{font-size:.92rem;opacity:.9;margin:0 0 12px;padding-left:8px;border-left:3px solid var(--dk)}#dt:empty{display:none}#at{min-height:6em;margin:6px 0}#as{white-space:pre-line;margin:0;font-size:.92rem}
 #al{display:flex;flex-wrap:wrap;gap:4px;max-height:8.5em;overflow:auto;margin:8px 0}#al button{padding:3px 7px;font-size:.8rem}#al .m1{background:#e7b53a;color:#000}#al .m2{background:#e08a3a;color:#000}#al .m3{background:#d9534f;color:#fff}#al .cu{outline:3px solid var(--sel)}.q.bm{box-shadow:inset 0 0 0 4px #2e9e5b}
 .r{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+:root{--bg:#262522;--fg:#f5f3ee;--panel:#353430;--lt:#ecd9b5;--dk:#a9784f;--sel:#a9c66b}body{font-family:system-ui,sans-serif;gap:14px;padding:20px}h1{font-size:1.7rem}button,select{font-family:inherit;border:0;background:#464540;padding:10px 14px}button:hover{filter:brightness(1.15)}#nw,#ab,#onlineOpen{background:#668c3e;color:white;font-weight:700}#bd{border:0;border-radius:5px;box-shadow:0 8px 24px #0005;--s:min(94vw,70vh,650px)}#ct{max-width:650px}#onlinePanel,#extras{width:min(94vw,650px);background:var(--panel);padding:14px;border-radius:10px}#onlinePanel input{max-width:100%;padding:10px;background:#262522;color:white;border:1px solid #777;border-radius:5px}#onlinePanel p,#extras p{margin:8px 0;font-size:.9rem}#onlinePanel button{margin:3px}#ln,#an{max-width:650px}#st{font-weight:600}.q.la{background:#b5bd64}.q.se{background:#a9c66b}button:disabled{opacity:.45}#extras{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#extras p{flex-basis:100%}
 </style>
 </head>
 <body>
-<h1>Xadrez</h1>
+<h1>♞ Xadrez Clube</h1><div style="color:#b9b7ad;font-size:.85rem">JOGAR · APRENDER · EVOLUIR</div>
 <div id="st"></div>
 <div id="bd"></div>
 <div id="ct">
-<select id="mode" aria-label="Modo"><option value="w">Você: brancas</option><option value="b">Você: pretas</option><option value="2">Dois jogadores</option></select>
+<select id="mode" aria-label="Modo"><option value="w">Você: brancas</option><option value="b">Você: pretas</option><option value="2">Dois jogadores locais</option><option value="online">Online</option></select>
 <select id="lvl" aria-label="Nível"><option value="1">Fácil</option><option value="2" selected>Médio</option><option value="3">Difícil</option></select>
 <button id="nw">Novo jogo</button><button id="un">Desfazer</button><button id="fl">Girar</button><button id="ab">Aprender</button><button id="az">Analisar partida</button>
 </div>
-<div id="ln"><select id="ls" aria-label="Lição"></select><select id="us" aria-label="Lado"><option value="x">Eu faço todos os lances</option><option value="w">Eu jogo de brancas</option><option value="b">Eu jogo de pretas</option></select><p id="tx"></p><p id="dt"></p><div class="r"><button id="pv">◀ Anterior</button><span id="pg"></span><button id="nx">Mostrar lance ▶</button><button id="hn">Dica</button><button id="rs">Reiniciar</button><button id="lb">Voltar ao jogo</button></div></div>
+<div id="extras"><button id="onlineOpen">Jogar com amigo</button><button id="engineToggle">Motor: Stockfish</button><button id="saveGame">Exportar lances</button><p id="engineStatus">Stockfish será carregado ao jogar; motor local disponível como reserva.</p></div>
+<div id="onlinePanel" hidden><strong>Sala privada</strong><p id="onlineStatus">Crie uma sala ou entre com um código.</p><input id="roomCode" placeholder="Código da sala" maxlength="24"><button id="createRoom">Criar sala</button><button id="joinRoom">Entrar</button><button id="copyRoom">Copiar convite</button><button id="leaveRoom">Sair</button></div><div id="ln"><select id="ls" aria-label="Lição"></select><select id="us" aria-label="Lado"><option value="x">Eu faço todos os lances</option><option value="w">Eu jogo de brancas</option><option value="b">Eu jogo de pretas</option></select><p id="tx"></p><p id="dt"></p><div class="r"><button id="pv">◀ Anterior</button><span id="pg"></span><button id="nx">Mostrar lance ▶</button><button id="hn">Dica</button><button id="rs">Reiniciar</button><button id="lb">Voltar ao jogo</button></div></div>
 <div id="an"><p id="as"></p><div id="al"></div><p id="at"></p><div class="r"><button id="ap1">◀</button><span id="ag"></span><button id="aq1">▶</button><button id="bk2">Voltar à partida</button></div></div>
 <div id="pr"><div></div></div>
 <script>
@@ -66,7 +69,7 @@ for(const[a,e]of K8)if(g(r+a,c+e)==by+"K")return 1;
 for(const[a,e]of K8){let rr=r+a,cc=c+e,x;while((x=g(rr,cc))===null){rr+=a;cc+=e}
 if(x&&x[0]==by){const dg=a&&e;if(x[1]=="Q"||(dg&&x[1]=="B")||(!dg&&x[1]=="R"))return 1}}return 0}
 function gen(s){const{b,t,c,ep}=s,o=t=="w"?"b":"w",m=[];
-for(let i=0;i<64;i++){const p=b[i];if(!p||p[0]!=t)continue;const r=i>>3,cl=i&7,k=p[1],add=(to,x)=>m.push({f:i,t:to,...x});
+for(let i=0;i<64;i++){const p=b[i];if(!p||p[0]!=t)continue;const r=i>>3,cl=i&7,k=p[1],add=(to,x)=>{if(b[to]?.[1]!=="K")m.push({f:i,t:to,...x})};
 if(k=="P"){const d=t=="w"?-1:1,sr=t=="w"?6:1,pr=t=="w"?0:7,push=(to,x)=>{if(to>>3==pr)for(const q of"QRBN")add(to,{p:q,...x});else add(to,x)};
 let to=i+d*8;if(!b[to]){push(to,{});if(r==sr&&!b[to+d*8])add(to+d*8,{dp:1})}
 for(const dc of[-1,1]){const cc=cl+dc;if(cc<0||cc>7)continue;to=(r+d)*8+cc;if(b[to]&&b[to][0]==o)push(to,{});else if(to==ep)add(to,{e:1})}}
@@ -93,7 +96,7 @@ function best(){const L=+$("lvl").value;let bm=null,bv=-1e9;for(const m of legal
 
 const $=id=>document.getElementById(id);
 let S,H,sel=-1,tg=[],last=null,flip=false,over=false,tok=0;
-const human=()=>{const m=$("mode").value;return m=="2"||m==S.t};
+const human=()=>{const m=$("mode").value;return m=="online"?!!window.onlineCanPlay?.(S.t):m=="2"||m==S.t};
 function reset(){S=init();H=[];sel=-1;tg=[];last=null;tok++;flip=$("mode").value=="b";draw();maybeAI()}
 function draw(){const ms=legal(S),ck=inChk(S),kp=ck?S.b.indexOf(S.t+"K"):-1;over=!ms.length;const who=S.t=="w"?"Brancas":"Pretas";
 $("st").textContent=over?(ck?"Xeque-mate! "+(S.t=="w"?"Pretas":"Brancas")+" vencem.":"Empate por afogamento."):(who+" jogam"+(ck?" — xeque!":""));
@@ -109,13 +112,14 @@ e.onclick=()=>click(i);bd.appendChild(e)}}
 function click(i){if(AN)return;if(LS)return lclick(i);if(over||!human())return;const p=S.b[i];
 if(sel>=0){const ms=tg.filter(m=>m.t==i);if(ms.length){ms[0].p?promo(ms):play(ms[0]);return}}
 if(p&&p[0]==S.t){sel=i;tg=legal(S).filter(m=>m.f==i)}else{sel=-1;tg=[]}draw()}
-function play(m){H.push({s:S,l:last});S=ap(S,m);last=m;sel=-1;tg=[];draw();maybeAI()}
+function play(m){if($("mode").value==="online"){window.onlineMove?.(m);return}localPlay(m)}
+function localPlay(m){H.push({s:S,l:last});S=ap(S,m);last=m;sel=-1;tg=[];draw();maybeAI()}
 function promo(ms){const d=$("pr").firstElementChild;d.innerHTML="";for(const m of ms){const b=document.createElement("button");b.textContent=U[m.p]+"\uFE0E";b.setAttribute("aria-label",m.p);
 b.onclick=()=>{$("pr").style.display="none";play(m)};d.appendChild(b)}$("pr").style.display="flex"}
-function maybeAI(){if(over||human())return;const my=++tok;$("st").textContent+=" (pensando…)";setTimeout(()=>{if(my!=tok)return;const m=best();if(m)play(m)},60)}
-$("nw").onclick=reset;$("mode").onchange=reset;
+function maybeAI(){if(over||human()||$("mode").value==="online"||LS||AN)return;const my=++tok;$("st").textContent+=" (pensando…)";setTimeout(()=>{if(my!=tok)return;if(window.engineEnabled){window.engineMove(my);return}const m=best();if(m)play(m)},60)}
+$("nw").onclick=()=>{if($("mode").value!=="online")reset()};$("mode").onchange=()=>{if($("mode").value==="online"){if(LS||AN){$("mode").value="w";return}$("onlinePanel").hidden=false;tok++;draw()}else{window.onlineLeave?.();reset()}};
 $("fl").onclick=()=>{flip=!flip;draw()};
-$("un").onclick=()=>{if(!H.length)return;tok++;let h=H.pop();S=h.s;last=h.l;
+$("un").onclick=()=>{if($("mode").value==="online"||!H.length)return;tok++;let h=H.pop();S=h.s;last=h.l;
 if($("mode").value!="2"&&!human()&&H.length){h=H.pop();S=h.s;last=h.l}sel=-1;tg=[];draw();maybeAI()};
 let LS=null,LN=0;const LL=[],DF="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -";
 function fen(f){let[p,t,c,e]=f.split(" ");c=c||"";const b=[];for(const ch of p){if(ch=="/")continue;if(+ch)for(let k=0;k<+ch;k++)b.push(null);else b.push((ch<"a"?"w":"b")+ch.toUpperCase())}
@@ -164,7 +168,7 @@ const L=x[3].length,us=$("us").value,wait=n<L&&us!="x"&&S.t!=us;
 $("st").textContent=!L?"Toque numa peça e mova: eu explico cada lance.":n>=L?"Lição concluída! Toque em Reiniciar para repetir.":wait?"Vez do adversário…":"Sua vez ("+(S.t=="w"?"brancas":"pretas")+"): faça o lance da lição ou toque em Dica.";
 if(wait)setTimeout(()=>{if(LS===x&&LN===n)step(n+1)},900)}
 function lrn(on){$("ln").style.display=on?"block":"none";$("ct").style.display=on?"none":"flex";if(on){tok++;flip=false;LS=LL[$("ls").value];step(0)}else{LS=null;reset()}}
-$("ls").onchange=()=>{LS=LL[$("ls").value];step(0)};$("pv").onclick=()=>step(Math.max(0,LN-($("us").value=="x"?1:2)));$("nx").onclick=()=>step(LN+1);$("lb").onclick=()=>lrn(0);$("ab").onclick=()=>lrn(1);
+$("ls").onchange=()=>{LS=LL[$("ls").value];step(0)};$("pv").onclick=()=>step(Math.max(0,LN-($("us").value=="x"?1:2)));$("nx").onclick=()=>step(LN+1);$("lb").onclick=()=>lrn(0);$("ab").onclick=()=>{if($("mode").value!=="online")lrn(1)};
 function qs(s,a,B,q){const v=ev(s);if(v>=B)return B;if(v>a)a=v;if(!q)return a;for(const m of gen(s)){if(!s.b[m.t]&&!m.e)continue;const n=ap(s,m);if(att(n.b,n.b.indexOf(s.t+"K"),n.t))continue;const x=-qs(n,-B,-a,q-1);if(x>=B)return B;if(x>a)a=x}return a}
 const DET={
 "Tabuleiro e valor das peças":"A casa inferior direita de cada jogador é sempre clara. Colunas vão de a a h e fileiras de 1 a 8, então cada casa tem nome (e4). Os valores são só um guia: um ataque ao rei ou um peão passado pode valer mais que material. Antes de cada lance, pergunte: o que meu oponente ameaça?",
@@ -219,7 +223,7 @@ function vw(k){const{st,mv:M,R}=AN,n=M.length;AK=k;S=st[k];last=k?M[k-1]:null;hi
 if(k>=n)t="Posição final da partida.";else{const r=R[k],g=gr(r.l),s=st[k],w=(s.t=="w"?r.bv:-r.bv)/100;
 t="Lance "+(k/2+1|0)+" ("+(s.t=="w"?"brancas":"pretas")+"): "+nt(s,M[k])+" — "+LB[g][0]+".\n"+(g>1?"Perdeu cerca de "+(r.l/100).toFixed(1)+" peão(ões) de vantagem. Melhor era "+nt(s,r.bm)+" (marcado em verde). ":g==1?"Quase tão bom quanto o melhor ("+nt(s,r.bm)+"). ":"Coincide com a sugestão do motor. ")+"Avaliação depois do melhor lance: "+(w>0?"+":"")+w.toFixed(1)+" (positivo = brancas melhor)."}
 $("at").textContent=t;$("ag").textContent=k+"/"+n;$("ap1").disabled=!k;$("aq1").disabled=k>=n;draw()}
-$("az").onclick=analyze;$("ap1").onclick=()=>vw(AK-1);$("aq1").onclick=()=>vw(AK+1);
+$("az").onclick=()=>{if($("mode").value!=="online")analyze()};$("ap1").onclick=()=>vw(AK-1);$("aq1").onclick=()=>vw(AK+1);
 $("bk2").onclick=()=>{S=OS;last=OL;hint=null;AN=null;$("an").style.display="none";$("ct").style.display="flex";draw();maybeAI()};
 const PW={P:"peão",N:"cavalo",B:"bispo",R:"torre",Q:"dama",K:"rei"},VAL={P:1,N:3,B:3,R:5,Q:9},ar=k=>k=="R"||k=="Q"?"a ":"o ";
 function ex(s,m,q){const p=s.b[m.f][1],c=s.b[m.t],n=ap(s,m);let t=m.cs?"Roque: o rei vai para "+SQ(m.t)+" e a torre pula para o outro lado dele. ":ar(p).toUpperCase()+PW[p]+" vai de "+SQ(m.f)+" para "+SQ(m.t)+". ";
@@ -242,6 +246,8 @@ $("hn").onclick=()=>{if(!LS||LN>=LS[3].length)return;hint=mv(S,LS[3][LN].split("
 let TXB="";$("rs").onclick=()=>step(0);$("us").onchange=()=>step(0);
 reset();
 </script>
+<script src="engine.js"></script>
+<script type="module" src="online.js"></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
