@@ -44,19 +44,19 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--sel)}
 :root{--bg:#262522;--fg:#f5f3ee;--panel:#353430;--lt:#ecd9b5;--dk:#a9784f;--sel:#a9c66b}body{font-family:system-ui,sans-serif;gap:14px;padding:20px}h1{font-size:1.7rem}button,select{font-family:inherit;border:0;background:#464540;padding:10px 14px}button:hover{filter:brightness(1.15)}#nw,#ab,#onlineOpen{background:#668c3e;color:white;font-weight:700}#bd{border:0;border-radius:5px;box-shadow:0 8px 24px #0005;--s:min(94vw,70vh,650px)}#ct{max-width:650px}#onlinePanel,#extras{width:min(94vw,650px);background:var(--panel);padding:14px;border-radius:10px}#onlinePanel input{max-width:100%;padding:10px;background:#262522;color:white;border:1px solid #777;border-radius:5px}#onlinePanel p,#extras p{margin:8px 0;font-size:.9rem}#onlinePanel button{margin:3px}#ln,#an{max-width:650px}#st{font-weight:600}.q.la{background:#b5bd64}.q.se{background:#a9c66b}button:disabled{opacity:.45}#extras{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#extras p{flex-basis:100%}
 
 [hidden]{display:none!important} #workspace{display:grid;grid-template-columns:auto;gap:16px;align-items:start;justify-content:center} #boardArea{min-width:0} #sideArea{min-width:0;display:grid;gap:12px} #sideArea:empty{display:none} #ln,#an,#ct,#extras,#onlinePanel{width:100%;max-width:none} #ln{padding:20px} #tx{min-height:0;background:#262522;padding:14px;border-radius:8px} #dt{margin-top:12px} #lessonIntro{line-height:1.55} #courseProgress{width:100%;accent-color:#81a653} #lessonTitle{margin:8px 0} #courseNav{display:flex;gap:8px;flex-wrap:wrap} #courseNav button{flex:1} #st{margin-bottom:10px} #lessonFeedback{font-size:.9rem;color:#b9d890} @media(min-width:950px){#workspace{grid-template-columns:minmax(0,650px) minmax(300px,410px);width:min(100%,1100px)} #bd{--s:min(100%,65vh,650px);width:100%;height:auto;aspect-ratio:1; } .q{font-size:clamp(24px,5vw,60px)} } @media(max-width:949px){#workspace{width:min(100%,650px)} #bd{--s:min(94vw,650px);width:100%;height:auto;aspect-ratio:1} #ln{padding:14px} body{padding:10px} }
-</style>
+.clock{background:#353430;padding:10px 14px;border-radius:6px;margin:8px 0;font-size:1.2rem;font-variant-numeric:tabular-nums;font-weight:700}.clock.active{background:#668c3e;color:white}.clock.low{color:#ffb3a8}#onlineActions{margin-top:12px}#onlineActions button{background:#668c3e}#resignRoom{background:#a34b40!important}#onlinePanel label{display:block;margin:8px 0}</style>
 </head>
 <body>
 <h1>♞ Xadrez Clube</h1><div style="color:#b9b7ad;font-size:.85rem">JOGAR · APRENDER · EVOLUIR</div>
 <div id="workspace"><div id="boardArea"><div id="st"></div>
-<div id="bd"></div>
+<div id="clockTop" class="clock" hidden></div><div id="bd"></div><div id="clockBottom" class="clock" hidden></div>
 </div><div id="sideArea"><div id="ct">
 <select id="mode" aria-label="Modo"><option value="w">Você: brancas</option><option value="b">Você: pretas</option><option value="2">Dois jogadores locais</option><option value="online">Online</option></select>
 <select id="lvl" aria-label="Nível"><option value="1">Fácil</option><option value="2" selected>Médio</option><option value="3">Difícil</option></select>
 <button id="nw">Novo jogo</button><button id="un">Desfazer</button><button id="fl">Girar</button><button id="ab">Aprender</button><button id="az">Analisar partida</button>
 </div>
 <div id="extras"><button id="onlineOpen">Jogar com amigo</button><button id="engineToggle">Motor: Stockfish</button><button id="saveGame">Exportar lances</button><p id="engineStatus">Stockfish será carregado ao jogar; motor local disponível como reserva.</p></div>
-<div id="onlinePanel" hidden><strong>Sala privada</strong><p id="onlineStatus">Crie uma sala ou entre com um código.</p><input id="roomCode" placeholder="Código da sala" maxlength="24"><button id="createRoom">Criar sala</button><button id="joinRoom">Entrar</button><button id="copyRoom">Copiar convite</button><button id="leaveRoom">Sair</button></div><div id="ln"><div id="courseNav"><button id="courseBack">Voltar ao jogo</button><button id="practice">Treinar táticas</button></div><p id="courseStats"></p><progress id="courseProgress" value="0" max="1"></progress><h2 id="lessonTitle"></h2><p id="lessonIntro"></p><select id="ls" aria-label="Lição"></select><select id="us" aria-label="Lado"><option value="x">Eu faço todos os lances</option><option value="w">Eu jogo de brancas</option><option value="b">Eu jogo de pretas</option></select><p id="lessonFeedback" aria-live="polite"></p><p id="tx" aria-live="polite"></p><p id="dt"></p><div class="r"><button id="pv">◀ Anterior</button><span id="pg"></span><button id="nx">Mostrar lance ▶</button><button id="hn">Dica</button><button id="rs">Reiniciar</button><button id="finishLesson">Concluir / próxima</button><button id="lb">Voltar ao jogo</button></div></div>
+<div id="onlinePanel" hidden><strong>Sala privada</strong><p id="onlineStatus">Crie uma sala ou entre com um código.</p><input id="roomCode" placeholder="Código da sala" maxlength="24"><label id="timeLabel">Tempo por jogador <select id="roomTime"><option value="0">Sem relógio</option><option value="3">3 min · Blitz</option><option value="5">5 min · Blitz</option><option value="10" selected>10 min · Rápida</option><option value="15">15 min · Rápida</option></select></label><button id="createRoom">Criar sala</button><button id="joinRoom">Entrar</button><button id="copyRoom">Copiar convite</button><button id="leaveRoom">Sair</button><div id="onlineActions" hidden><button id="resignRoom">Desistir</button><button id="rematchRoom">Novo jogo na sala</button><p id="gameResult"></p></div></div><div id="ln"><div id="courseNav"><button id="courseBack">Voltar ao jogo</button><button id="practice">Treinar táticas</button></div><p id="courseStats"></p><progress id="courseProgress" value="0" max="1"></progress><h2 id="lessonTitle"></h2><p id="lessonIntro"></p><select id="ls" aria-label="Lição"></select><select id="us" aria-label="Lado"><option value="x">Eu faço todos os lances</option><option value="w">Eu jogo de brancas</option><option value="b">Eu jogo de pretas</option></select><p id="lessonFeedback" aria-live="polite"></p><p id="tx" aria-live="polite"></p><p id="dt"></p><div class="r"><button id="pv">◀ Anterior</button><span id="pg"></span><button id="nx">Mostrar lance ▶</button><button id="hn">Dica</button><button id="rs">Reiniciar</button><button id="finishLesson">Concluir / próxima</button><button id="lb">Voltar ao jogo</button></div></div>
 <div id="an"><p id="as"></p><div id="al"></div><p id="at"></p><div class="r"><button id="ap1">◀</button><span id="ag"></span><button id="aq1">▶</button><button id="bk2">Voltar à partida</button></div></div>
 </div></div><div id="pr"><div></div></div>
 <script>
@@ -110,7 +110,7 @@ if(tg.some(m=>m.t==i)){e.classList.add("t");if(p)e.classList.add("c")}
 if(p){e.textContent=U[p[1]]+"\uFE0E";e.classList.add(p[0]=="w"?"pw":"pb")}
 if(k%8==0)e.insertAdjacentHTML("beforeend",'<span class="co r">'+(8-r)+"</span>");
 if(k>55)e.insertAdjacentHTML("beforeend",'<span class="co f">'+"abcdefgh"[c]+"</span>");
-e.onclick=()=>click(i);bd.appendChild(e)}}
+e.onclick=()=>click(i);bd.appendChild(e)}window.onlineClockUI?.()}
 function click(i){if(AN)return;if(LS)return lclick(i);if(over||!human())return;const p=S.b[i];
 if(sel>=0){const ms=tg.filter(m=>m.t==i);if(ms.length){ms[0].p?promo(ms):play(ms[0]);return}}
 if(p&&p[0]==S.t){sel=i;tg=legal(S).filter(m=>m.f==i)}else{sel=-1;tg=[]}draw()}
@@ -119,7 +119,7 @@ function localPlay(m){H.push({s:S,l:last});S=ap(S,m);last=m;sel=-1;tg=[];draw();
 function promo(ms){const d=$("pr").firstElementChild;d.innerHTML="";for(const m of ms){const b=document.createElement("button");b.textContent=U[m.p]+"\uFE0E";b.setAttribute("aria-label",m.p);
 b.onclick=()=>{$("pr").style.display="none";play(m)};d.appendChild(b)}$("pr").style.display="flex"}
 function maybeAI(){if(over||human()||$("mode").value==="online"||LS||AN)return;const my=++tok;$("st").textContent+=" (pensando…)";setTimeout(()=>{if(my!=tok)return;if(window.engineEnabled){window.engineMove(my);return}const m=best();if(m)play(m)},60)}
-$("nw").onclick=()=>{if($("mode").value!=="online")reset()};$("mode").onchange=()=>{if($("mode").value==="online"){if(LS||AN){$("mode").value="w";return}$("onlinePanel").hidden=false;tok++;draw()}else{window.onlineLeave?.();reset()}};
+$("nw").onclick=()=>{if($("mode").value!=="online")reset();else window.onlineRematch?.()};$("mode").onchange=()=>{if($("mode").value==="online"){if(LS||AN){$("mode").value="w";return}$("onlinePanel").hidden=false;tok++;draw()}else{window.onlineLeave?.();reset()}};
 $("fl").onclick=()=>{flip=!flip;draw()};
 $("un").onclick=()=>{if($("mode").value==="online"||!H.length)return;tok++;let h=H.pop();S=h.s;last=h.l;
 if($("mode").value!="2"&&!human()&&H.length){h=H.pop();S=h.s;last=h.l}sel=-1;tg=[];draw();maybeAI()};
@@ -217,7 +217,7 @@ const LB=[["Melhor lance","✓"],["Bom lance",""],["Imprecisão","?!"],["Erro","
 function analyze(){if(!H.length){$("st").textContent="Jogue alguns lances antes de analisar.";return}
 tok++;OS=S;OL=last;const st=H.map(h=>h.s).concat(S),M=H.slice(1).map(h=>h.l).concat([last]),R=[];let k=0;AN={st,mv:M,R};
 $("ct").style.display="none";$("an").style.display="block";$("al").innerHTML="";$("at").textContent="";$("ag").textContent="";$("ap1").disabled=$("aq1").disabled=true;
-(function nx(){$("as").textContent="Analisando… "+Math.round(100*k/M.length)+"%";if(k>=M.length){fin();return}
+const analysisRun=AN;(function nx(){if(AN!==analysisRun)return;$("as").textContent="Analisando… "+Math.round(100*k/M.length)+"%";if(k>=M.length){fin();return}
 const s=st[k],pm=M[k];let bv=-1e9,bm=null,pv=0;
 for(const m of legal(s)){const v=Math.max(-2000,Math.min(2000,-nm(ap(s,m),2,-1e6,1e6)));if(v>bv){bv=v;bm=m}if(m.f==pm.f&&m.t==pm.t&&m.p==pm.p)pv=v}
 R.push({bm,bv,l:bv-pv});k++;setTimeout(nx,0)})()}
@@ -231,8 +231,8 @@ function vw(k){const{st,mv:M,R}=AN,n=M.length;AK=k;S=st[k];last=k?M[k-1]:null;hi
 if(k>=n)t="Posição final da partida.";else{const r=R[k],g=gr(r.l),s=st[k],w=(s.t=="w"?r.bv:-r.bv)/100;
 t="Lance "+(k/2+1|0)+" ("+(s.t=="w"?"brancas":"pretas")+"): "+nt(s,M[k])+" — "+LB[g][0]+".\n"+(g>1?"Perdeu cerca de "+(r.l/100).toFixed(1)+" peão(ões) de vantagem. Melhor era "+nt(s,r.bm)+" (marcado em verde). ":g==1?"Quase tão bom quanto o melhor ("+nt(s,r.bm)+"). ":"Coincide com a sugestão do motor. ")+"Avaliação depois do melhor lance: "+(w>0?"+":"")+w.toFixed(1)+" (positivo = brancas melhor)."}
 $("at").textContent=t;$("ag").textContent=k+"/"+n;$("ap1").disabled=!k;$("aq1").disabled=k>=n;draw()}
-$("az").onclick=()=>{if($("mode").value!=="online"){analyze();if(AN)$("extras").hidden=true}};$("ap1").onclick=()=>vw(AK-1);$("aq1").onclick=()=>vw(AK+1);
-$("bk2").onclick=()=>{S=OS;last=OL;hint=null;AN=null;$("extras").hidden=false;$("an").style.display="none";$("ct").style.display="flex";draw();maybeAI()};
+$("az").onclick=()=>{if($("mode").value==="online"&&!window.onlineCanAnalyze?.()){ $("st").textContent="Finalize a partida online antes de analisar.";return}analyze();if(AN){$("extras").hidden=true;$("onlinePanel").hidden=true;$("clockTop").hidden=true;$("clockBottom").hidden=true}};$("ap1").onclick=()=>vw(AK-1);$("aq1").onclick=()=>vw(AK+1);
+$("bk2").onclick=()=>{S=OS;last=OL;hint=null;AN=null;$("extras").hidden=false;$("an").style.display="none";$("ct").style.display="flex";draw();if($("mode").value==="online")window.onlineRestore?.();else maybeAI()};
 const PW={P:"peão",N:"cavalo",B:"bispo",R:"torre",Q:"dama",K:"rei"},VAL={P:1,N:3,B:3,R:5,Q:9},ar=k=>k=="R"||k=="Q"?"a ":"o ";
 function ex(s,m,q){const p=s.b[m.f][1],c=s.b[m.t],n=ap(s,m);let t=m.cs?"Roque: o rei vai para "+SQ(m.t)+" e a torre pula para o outro lado dele. ":ar(p).toUpperCase()+PW[p]+" vai de "+SQ(m.f)+" para "+SQ(m.t)+". ";
 if(c)t+="Captura "+ar(c[1])+PW[c[1]]+" adversári"+(ar(c[1])=="a "?"a":"o")+" (vale "+VAL[c[1]]+"). ";
