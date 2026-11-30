@@ -1,2 +1,4 @@
-// Stockfish.js legacy single-threaded build; GPL-3.0.
-importScripts('https://cdn.jsdelivr.net/npm/stockfish@10.0.2/src/stockfish.js');
+// Stockfish 10 - JavaScript (ASM.js)
+importScripts(
+  'https://cdn.jsdelivr.net/npm/stockfish.js@10.0.2/stockfish.js'
+);
